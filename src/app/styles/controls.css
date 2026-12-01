@@ -1,0 +1,261 @@
+/* ボタンとリンク */
+
+.button,
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 7px 13px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.button > svg,
+.file-label > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.button:hover,
+.file-label:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.button-secondary {
+  border-color: var(--line-dark);
+}
+
+.button-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+.button-danger:hover {
+  border-color: var(--danger-hover);
+  background: var(--danger-hover);
+}
+
+.button-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-quiet:hover {
+  border-color: transparent;
+}
+
+.button:disabled,
+input[type="file"]:disabled + .file-label {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* フォームと入力のフィードバック */
+
+.form-grid,
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  min-width: 0;
+}
+
+.filter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field :is(input, select, textarea):not([type="checkbox"], [type="file"]) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.field select {
+  appearance: auto;
+}
+
+.field :is(input, select, textarea):disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.field :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.field small {
+  color: var(--muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.field-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.form-grid + .form-actions {
+  margin-top: 15px;
+}
+
+.notice {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.notice svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+}
+
+.notice-error {
+  border-color: #e5c5b8;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.notice-success {
+  border-color: #c7d8c4;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notice-warning {
+  border-color: #e7ccaa;
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+input[type="file"].visually-hidden:focus-visible + .file-label,
+.file-label:has(input[type="file"].visually-hidden:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* 確認ダイアログ */
+
+.confirm-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  margin: auto;
+  padding: 22px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 56px rgb(23 41 35 / 24%);
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(9 21 15 / 55%);
+}
+
+.confirm-dialog h2 {
+  font-size: 20px;
+}
+
+.dialog-body {
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dialog-body > h2 {
+  color: var(--ink);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 8px;
+  margin-top: 16px;
+}

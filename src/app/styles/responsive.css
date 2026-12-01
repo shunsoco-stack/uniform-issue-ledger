@@ -1,0 +1,145 @@
+/* 狭い画面のレイアウト */
+
+@media (max-width: 1080px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    min-height: 56px;
+    padding: 9px 16px;
+  }
+
+  .topbar-meta {
+    gap: 0 12px;
+  }
+
+  .main-content {
+    padding: 22px 16px calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: stretch;
+    gap: 2px;
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 -3px 12px rgb(23 41 35 / 6%);
+  }
+
+  .mobile-nav-link,
+  .mobile-nav .nav-link {
+    display: grid;
+    flex: 1 1 0;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: 49px;
+    padding: 3px 2px;
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .mobile-nav-link[aria-current="page"],
+  .mobile-nav .nav-link[aria-current="page"],
+  .mobile-nav-link:hover,
+  .mobile-nav .nav-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .mobile-nav-link > svg,
+  .mobile-nav-link .nav-icon > svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .main-content > * + * {
+    margin-block-start: 16px;
+  }
+
+  .page-heading {
+    align-items: start;
+    gap: 13px;
+    margin-bottom: 19px;
+  }
+
+  .page-heading h1 {
+    font-size: 30px;
+  }
+
+  .page-heading p {
+    margin-top: 6px;
+  }
+
+  .page-heading .eyebrow {
+    margin-top: 0;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .metrics-grid {
+    gap: 8px;
+  }
+
+  .metric-card {
+    min-height: 104px;
+    padding: 10px 11px;
+  }
+
+  .metric-value {
+    font-size: 25px;
+  }
+
+  .panel-header,
+  .panel-body,
+  .queue-item {
+    padding-inline: 13px;
+  }
+
+  .queue-item {
+    align-items: start;
+  }
+
+  .form-grid,
+  .settings-grid,
+  .master-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
